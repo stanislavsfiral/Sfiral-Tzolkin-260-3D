@@ -41,7 +41,7 @@
     }
 
     /* =========================================================================
-       СТАРТОВАЯ ОБЛОЖКА С ЮЛИЕЙ (COVER OVERLAY)
+       СТАРТОВАЯ ОБЛОЖКА (COVER OVERLAY) — БЕЗ ЛИЧНЫХ КОНТАКТОВ
        ========================================================================= */
     #cover-overlay {
       position: fixed;
@@ -125,9 +125,12 @@
       transform: translateY(-1px);
       box-shadow: 0 12px 28px rgba(245, 158, 11, 0.55);
     }
+    /* Кадрируем нижний край баннера, чтобы скрыть личный номер телефона */
     .cover-banner-wrap {
       position: relative;
       width: 100%;
+      aspect-ratio: 16 / 7.5;
+      max-height: 48dvh;
       border-radius: 12px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.15);
@@ -137,19 +140,16 @@
     #cover-main-img {
       display: block;
       width: 100%;
-      max-height: 54dvh;
+      height: 100%;
       object-fit: cover;
-    }
-    .cover-fallback-hero {
-      padding: 28px 20px;
-      text-align: center;
-      background: radial-gradient(circle at 50% 30%, #172554 0%, #090d16 80%);
+      object-position: center top;
     }
     .cover-footer-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 10px;
+      display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .cover-contact-summary {
       font-size: 12.5px;
@@ -185,9 +185,13 @@
       background: rgba(37, 99, 235, 0.25);
       border-color: #60a5fa;
     }
-    .pill-link.wa {
-      background: rgba(16, 185, 129, 0.22);
-      border-color: #34d399;
+    .pill-link.yt {
+      background: rgba(220, 38, 38, 0.24);
+      border-color: #f87171;
+    }
+    .pill-link.vk {
+      background: rgba(14, 165, 233, 0.22);
+      border-color: #38bdf8;
     }
 
     /* =========================================================================
@@ -251,13 +255,13 @@
     }
 
     /* =========================================================================
-       ПРАВЫЙ НИЖНИЙ УГОЛ: QR-КОДЫ С ОБЛОЖКИ И КОНТАКТНАЯ ИНФОРМАЦИЯ
+       ПРАВЫЙ НИЖНИЙ УГОЛ: QR-КОДЫ И ПУБЛИЧНЫЕ КАНАЛЫ (TELEGRAM / YOUTUBE / VK)
        ========================================================================= */
     #contact-qr-card {
       position: fixed;
       bottom: 14px;
       right: 14px;
-      width: 318px;
+      width: 326px;
       z-index: 12;
       background: rgba(12, 17, 28, 0.95);
       border: 1px solid rgba(217, 155, 38, 0.52);
@@ -377,45 +381,13 @@
       font-size: 10.5px;
       margin-top: 2px;
     }
-    .qr-person-name {
-      font-weight: 700;
-      color: #fde68a;
-      font-size: 12.5px;
-      margin-top: 4px;
-    }
-    .qr-phone-row {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      margin-top: 2px;
-    }
-    .qr-phone-link {
-      font-family: monospace;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #ffffff;
-      text-decoration: none;
-    }
-    .qr-phone-link:hover {
-      text-decoration: underline;
-      color: var(--gold-light);
-    }
-    .qr-copy-mini {
-      background: #1e293b;
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-      border-radius: 4px;
-      padding: 1px 5px;
-      font-size: 10px;
-      cursor: pointer;
-    }
-    .qr-social-row {
-      display: flex;
+    .qr-social-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 5px;
       margin-top: 7px;
     }
     .qr-soc-btn {
-      flex: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -427,14 +399,22 @@
       color: #fff;
       border: 1px solid var(--border);
       background: #1a2436;
+      transition: border-color 0.15s;
+    }
+    .qr-soc-btn:hover {
+      border-color: var(--gold-light);
     }
     .qr-soc-btn.tg {
       background: rgba(37, 99, 235, 0.32);
       border-color: #60a5fa;
     }
-    .qr-soc-btn.wa {
-      background: rgba(16, 185, 129, 0.28);
-      border-color: #34d399;
+    .qr-soc-btn.yt {
+      background: rgba(220, 38, 38, 0.28);
+      border-color: #f87171;
+    }
+    .qr-soc-btn.vk {
+      background: rgba(14, 165, 233, 0.26);
+      border-color: #38bdf8;
     }
     .qr-soc-btn.web {
       background: rgba(217, 155, 38, 0.24);
@@ -780,12 +760,12 @@
     }
     .action-btn:hover { background: #243047; }
 
-    /* Инспектор выбранного кубика (автоматически позиционируется над QR-карточкой) */
+    /* Инспектор выбранного кубика */
     #inspector {
       position: fixed;
-      bottom: 215px;
+      bottom: 205px;
       right: 14px;
-      width: 318px;
+      width: 326px;
       background: var(--panel);
       border: 1px solid rgba(59, 130, 246, 0.55);
       border-radius: 12px;
@@ -982,24 +962,15 @@
       border-color: #60a5fa;
       color: #dbeafe;
     }
-    .modal-link-btn.wa {
-      background: rgba(16, 185, 129, 0.22);
-      border-color: #34d399;
-      color: #d1fae5;
+    .modal-link-btn.yt {
+      background: rgba(220, 38, 38, 0.25);
+      border-color: #f87171;
+      color: #fee2e2;
     }
-    .phone-highlight {
-      display: inline-block;
-      font-family: monospace;
-      font-size: 14px;
-      font-weight: 700;
-      color: #fff;
-      margin-top: 4px;
-    }
-    #copy-toast {
-      font-size: 11.5px;
-      color: #34d399;
-      margin-top: 6px;
-      min-height: 16px;
+    .modal-link-btn.vk {
+      background: rgba(14, 165, 233, 0.22);
+      border-color: #38bdf8;
+      color: #e0f2fe;
     }
 
     @media (max-width: 768px) {
@@ -1065,7 +1036,7 @@
         width: 60px;
         height: 60px;
       }
-      .cover-footer-grid, .modal-links-grid {
+      .modal-links-grid {
         grid-template-columns: 1fr;
       }
       .cover-actions-row {
@@ -1078,7 +1049,7 @@
   <div id="canvas-container"></div>
 
   <!-- =========================================================================
-       СТАРТОВАЯ ОБЛОЖКА С ЮЛИЕЙ (photo_2026-11-29_13-35-36.jpg)
+       СТАРТОВАЯ ОБЛОЖКА (photo_2026-11-29_13-35-36.jpg) — ТОЛЬКО ПУБЛИЧНЫЕ КАНАЛЫ
        ========================================================================= -->
   <div id="cover-overlay">
     <div class="cover-card">
@@ -1096,18 +1067,19 @@
       </div>
 
       <div class="cover-banner-wrap">
-        <img id="cover-main-img" src="photo_2026-11-29_13-35-36.jpg" alt="История времени — Тотьмянина Юлия" />
+        <img id="cover-main-img" src="photo_2026-11-29_13-35-36.jpg" alt="История времени — TZOLAHAO" />
       </div>
 
       <div class="cover-footer-grid">
         <div class="cover-contact-summary">
-          <div>Консультации по календарю майя: <b style="color:#fde68a;">Тотьмянина Юлия</b></div>
-          <div>Телефон: <a href="tel:+79090600383" style="color:#fff; font-weight:700; font-family:monospace; text-decoration:none;">+7 (909) 060-03-83</a> • Канал: <b>@TZOLAHAO13260</b></div>
+          <div>Образовательное сообщество и медиаканалы <b style="color:#fde68a;">TZOLAHAO</b></div>
+          <div style="color:#94a3b8; font-size:11.5px;">Материалы о времени, синхронограф и видеолекции</div>
         </div>
         <div class="cover-actions-row">
-          <a class="pill-link" href="https://www.tzolahao.com" target="_blank" rel="noopener noreferrer">🌐 www.tzolahao.com</a>
-          <a class="pill-link tg" href="https://t.me/+79090600383" target="_blank" rel="noopener noreferrer">✈️ Telegram</a>
-          <a class="pill-link wa" href="https://wa.me/79090600383" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+          <a class="pill-link tg" href="https://t.me/tzolahao13260" target="_blank" rel="noopener noreferrer">✈️ Telegram</a>
+          <a class="pill-link yt" href="https://www.youtube.com/@tzolahao" target="_blank" rel="noopener noreferrer">▶️ YouTube</a>
+          <a class="pill-link vk" href="https://vkvideo.ru/@club4805228" target="_blank" rel="noopener noreferrer">🎬 VK Видео</a>
+          <a class="pill-link" href="https://www.tzolahao.com" target="_blank" rel="noopener noreferrer">🌐 Сайт</a>
         </div>
       </div>
     </div>
@@ -1117,7 +1089,7 @@
        ВЕРХНИЙ ПРАВЫЙ БЕЙДЖ TZOLAHAO + КНОПКА ОБЛОЖКИ
        ========================================================================= -->
   <div id="top-right-bar">
-    <button class="top-cover-pill" id="btn-show-cover" type="button" title="Показать обложку с Юлией">
+    <button class="top-cover-pill" id="btn-show-cover" type="button" title="Показать обложку">
       🖼 Обложка
     </button>
     <button class="top-chip-btn" id="brand-badge" type="button" title="Открыть информацию о школе Tzolahao">
@@ -1130,12 +1102,12 @@
   </div>
 
   <!-- =========================================================================
-       ПРАВЫЙ НИЖНИЙ УГОЛ: QR-КОДЫ С ОБЛОЖКИ И КОНТАКТНАЯ ИНФОРМАЦИЯ
+       ПРАВЫЙ НИЖНИЙ УГОЛ: QR-КОДЫ И ПУБЛИЧНЫЕ ССЫЛКИ (TG / YOUTUBE / VK / САЙТ)
        ========================================================================= -->
-  <aside id="contact-qr-card" aria-label="QR-код и контакты">
+  <aside id="contact-qr-card" aria-label="QR-коды и каналы Tzolahao">
     <div class="qr-card-header">
       <div class="qr-card-kicker">
-        <span>✦ TZOLAHAO • Контакты и QR</span>
+        <span>✦ TZOLAHAO • Каналы и QR</span>
       </div>
       <button class="qr-min-btn" id="btn-toggle-qr-card" type="button">Свернуть</button>
     </div>
@@ -1155,22 +1127,19 @@
 
         <div class="qr-info-col">
           <div class="qr-school-title">Школа Объёмного времени</div>
-          <div class="qr-consult-sub">Консультации по календарю майя</div>
-          <div class="qr-person-name">Тотьмянина Юлия</div>
-          <div class="qr-phone-row">
-            <a class="qr-phone-link" href="tel:+79090600383">+7(909)060-03-83</a>
-            <button class="qr-copy-mini" id="btn-qr-copy-phone" type="button" title="Скопировать номер">Копия</button>
-          </div>
-          <div class="qr-social-row">
-            <a class="qr-soc-btn tg" href="https://t.me/+79090600383" target="_blank" rel="noopener noreferrer">Telegram</a>
-            <a class="qr-soc-btn wa" href="https://wa.me/79090600383" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <div class="qr-consult-sub">Образовательные каналы и материалы</div>
+
+          <div class="qr-social-grid">
+            <a class="qr-soc-btn tg" href="https://t.me/tzolahao13260" target="_blank" rel="noopener noreferrer">Telegram</a>
+            <a class="qr-soc-btn yt" href="https://www.youtube.com/@tzolahao" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a class="qr-soc-btn vk" href="https://vkvideo.ru/@club4805228" target="_blank" rel="noopener noreferrer">VK Видео</a>
             <a class="qr-soc-btn web" href="https://www.tzolahao.com" target="_blank" rel="noopener noreferrer">Сайт</a>
           </div>
         </div>
       </div>
 
       <div id="qr-caption-hint">
-        QR: канал <b>@TZOLAHAO13260</b> (нажмите на QR для увеличения)
+        QR: канал <b>@tzolahao13260</b> (нажмите на QR для увеличения)
       </div>
     </div>
   </aside>
@@ -1194,7 +1163,7 @@
 
     <div class="panel-body">
       <button class="about-banner-btn" id="btn-open-about" type="button">
-        <span>✦ Материалы, синхронограф и консультации</span>
+        <span>✦ Каналы, материалы и синхронограф</span>
         <span style="color:#fbbf24;">Подробнее →</span>
       </button>
 
@@ -1314,7 +1283,7 @@
   </div>
 
   <!-- =========================================================================
-       ИНСПЕКТОР ВЫБРАННОЙ ПЕЧАТИ (НАД БЛОКОМ QR В ПРАВОМ НИЖНЕМ УГЛУ)
+       ИНСПЕКТОР ВЫБРАННОЙ ПЕЧАТИ
        ========================================================================= -->
   <div id="inspector">
     <button id="insp-close" type="button" aria-label="Закрыть">×</button>
@@ -1333,7 +1302,7 @@
   </div>
 
   <!-- =========================================================================
-       МОДАЛЬНОЕ ОКНО: О ШКОЛЕ TZOLAHAO (photo_2026-11-29_13-35-46.jpg)
+       МОДАЛЬНОЕ ОКНО: О ШКОЛЕ TZOLAHAO И ПУБЛИЧНЫЕ ПЛОЩАДКИ
        ========================================================================= -->
   <div id="about-modal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-card">
@@ -1350,50 +1319,48 @@
       <img id="school-slide-img" src="photo_2026-11-29_13-35-46.jpg" alt="Школа Объёмного времени Tzolahao" />
 
       <div class="modal-section">
-        <div class="modal-section-title">Изучение Науки объёмного времени</div>
+        <div class="modal-section-title">Образовательные сообщества и сайт</div>
         <div class="modal-text">
-          Заказать продукцию для изучения Науки объёмного времени Tzolahao, скачать папку с материалами и узнать, <b>как пользоваться синхронографом</b>:
+          Официальный сайт школы, материалы по Науке объёмного времени, описание синхронографа и основное Telegram-сообщество (12 тематических чатов):
         </div>
         <div class="modal-links-grid">
           <a class="modal-link-btn gold" href="https://www.tzolahao.com" target="_blank" rel="noopener noreferrer">
             🌐 www.tzolahao.com
           </a>
-          <a class="modal-link-btn tg" href="https://t.me/TZOLAHAO13260" target="_blank" rel="noopener noreferrer">
-            ✈️ Канал @TZOLAHAO13260
+          <a class="modal-link-btn tg" href="https://t.me/tzolahao13260" target="_blank" rel="noopener noreferrer">
+            ✈️ Telegram @tzolahao13260
           </a>
         </div>
       </div>
 
       <div class="modal-section">
-        <div class="modal-section-title">Консультации по календарю майя</div>
+        <div class="modal-section-title">Видеоканалы (YouTube и VK Видео)</div>
         <div class="modal-text">
-          <b style="color:#fff; font-size:14px;">Тотьмянина Юлия</b><br/>
-          <span class="phone-highlight">+7 (909) 060-03-83</span>
+          Лекции, разборы календаря майя, концепция Объёмного Времени Tzolahao и тематические эфиры:
         </div>
         <div class="modal-links-grid">
-          <a class="modal-link-btn tg" href="https://t.me/+79090600383" target="_blank" rel="noopener noreferrer">
-            Написать в Telegram
+          <a class="modal-link-btn yt" href="https://www.youtube.com/@tzolahao" target="_blank" rel="noopener noreferrer">
+            ▶️ YouTube @tzolahao
           </a>
-          <a class="modal-link-btn wa" href="https://wa.me/79090600383" target="_blank" rel="noopener noreferrer">
-            Написать в WhatsApp
+          <a class="modal-link-btn vk" href="https://vkvideo.ru/@club4805228" target="_blank" rel="noopener noreferrer">
+            🎬 VK Видео • Центр Tzolahao
           </a>
         </div>
       </div>
 
       <div class="modal-section" style="margin-bottom:0;">
-        <div class="modal-section-title">Поддержка проекта и быстрая связь</div>
+        <div class="modal-section-title">Дополнительные проекты сообщества</div>
         <div class="modal-text">
-          Поддержать проект можно по QR-коду в правом нижнем углу экрана (вкладка <b>«Донат»</b>) или по номеру телефона:
+          Сообщество ВКонтакте, музыкальный проект Dreammusic и поддержка развития канала:
         </div>
         <div class="modal-links-grid">
-          <button class="modal-link-btn" id="btn-copy-phone" type="button">
-            📋 Скопировать +7 (909) 060-03-83
-          </button>
-          <a class="modal-link-btn" href="tel:+79090600383">
-            📞 Позвонить напрямую
+          <a class="modal-link-btn vk" href="https://vk.com/club4805228" target="_blank" rel="noopener noreferrer">
+            📘 Группа ВКонтакте
+          </a>
+          <a class="modal-link-btn tg" href="https://t.me/tzolahaokids" target="_blank" rel="noopener noreferrer">
+            🎵 Dreammusic в Telegram
           </a>
         </div>
-        <div id="copy-toast"></div>
       </div>
     </div>
   </div>
@@ -1424,10 +1391,7 @@
 
   <script>
     // =========================================================================
-    // 0. ПРИВЯЗКА ТРЁХ КАРТИНОК РЕПОЗИТОРИЯ:
-    //    - photo_2026-11-29_13-35-36.jpg -> Обложка с Юлией + 3 QR-кода
-    //    - photo_2026-11-29_13-35-46.jpg -> Карточка «Школа Объёмного времени»
-    //    - photo_2026-11-29_13-35-58.jpg -> Золотая эмблема TZOLAHAO
+    // 0. ПРИВЯЗКА ТРЁХ КАРТИНОК РЕПОЗИТОРИЯ
     // =========================================================================
     const IMG_COVER_QR = "photo_2026-11-29_13-35-36.jpg";
     const IMG_SCHOOL   = "photo_2026-11-29_13-35-46.jpg";
@@ -1464,9 +1428,9 @@
     // =========================================================================
     const QR_CROPS = {
       channel: {
-        title: "QR: Канал @TZOLAHAO13260",
-        sub: "Официальный Telegram-канал Школы Объёмного времени",
-        hint: "QR: канал <b>@TZOLAHAO13260</b> (нажмите на QR для увеличения)",
+        title: "QR: Канал @tzolahao13260",
+        sub: "Образовательное Telegram-сообщество Школы Объёмного времени",
+        hint: "QR: канал <b>@tzolahao13260</b> (нажмите на QR для увеличения)",
         x: 0.047, y: 0.494, w: 0.136
       },
       materials: {
@@ -1561,24 +1525,13 @@
     const btnToggleQrCard = document.getElementById("btn-toggle-qr-card");
     function updateInspectorPosition() {
       if (isMobileScreen()) return;
-      const qrHeight = contactQrCard.offsetHeight || 180;
+      const qrHeight = contactQrCard.offsetHeight || 175;
       insp.style.bottom = `${qrHeight + 24}px`;
     }
     btnToggleQrCard.addEventListener("click", () => {
       const isMin = contactQrCard.classList.toggle("minimized");
       btnToggleQrCard.textContent = isMin ? "Развернуть" : "Свернуть";
       updateInspectorPosition();
-    });
-
-    document.getElementById("btn-qr-copy-phone").addEventListener("click", async (e) => {
-      const btn = e.currentTarget;
-      try {
-        await navigator.clipboard.writeText("+79090600383");
-        btn.textContent = "ОК!";
-      } catch (_) {
-        btn.textContent = "+79090600383";
-      }
-      setTimeout(() => { btn.textContent = "Копия"; }, 2200);
     });
 
     // =========================================================================
@@ -1618,17 +1571,6 @@
     });
     aboutModal.addEventListener("click", e => {
       if (e.target === aboutModal) aboutModal.classList.remove("open");
-    });
-
-    document.getElementById("btn-copy-phone").addEventListener("click", async () => {
-      const toast = document.getElementById("copy-toast");
-      try {
-        await navigator.clipboard.writeText("+79090600383");
-        toast.textContent = "Номер +7 (909) 060-03-83 скопирован в буфер обмена.";
-      } catch (_) {
-        toast.textContent = "Телефон: +7 (909) 060-03-83";
-      }
-      setTimeout(() => { toast.textContent = ""; }, 3500);
     });
 
     document.addEventListener("keydown", e => {
@@ -1780,7 +1722,6 @@
       return { tone, cycle, signIndex: signIndex + 1, signName, bars, dots };
     }
 
-    // Стартовые параметры сжатой ленты Сфирали (пользователь может менять любые настройки)
     const state = {
       mode: "tzolkin",
       sfiralScale: 1.25,
