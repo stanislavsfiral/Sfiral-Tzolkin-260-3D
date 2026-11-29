@@ -1109,9 +1109,6 @@
           <div style="font-size:14px; color:#e2e8f0; margin-bottom:10px;">
             Школа Объёмного времени <b>Tzolahao</b> • Интерактивная 3D-модель Сфирали и 260 печатей Цолькин
           </div>
-          <div style="font-size:12px; color:#93c5fd;">
-            Положите файл <b>изображение (2).jpg</b> рядом с <b>index.html</b>, чтобы здесь отображалась полная обложка с Юлией и QR-кодами
-          </div>
         </div>
       </div>
 
@@ -1232,16 +1229,16 @@
           <option value="line">1. Сфираль — линия</option>
           <option value="cubes">2. Сфираль — кубики (260)</option>
           <option value="colored">3. Кубики — нумерация и цвет (5×52)</option>
-          <option value="seals" selected>4. Кубики — 260 печатей (картинки)</option>
-          <option value="tzolkin">5. Сфираль — 260 кубиков (Цолькин 13×20)</option>
+          <option value="seals">4. Кубики — 260 печатей (картинки)</option>
+          <option value="tzolkin" selected>5. Сфираль — 260 кубиков (Цолькин 13×20)</option>
         </select>
 
         <div class="mode-step-buttons" id="mode-step-group">
           <button class="mode-step-btn" data-mode="line" type="button">1. Линия</button>
           <button class="mode-step-btn" data-mode="cubes" type="button">2. Кубы</button>
           <button class="mode-step-btn" data-mode="colored" type="button">3. Цвет</button>
-          <button class="mode-step-btn active" data-mode="seals" type="button">4. Печати</button>
-          <button class="mode-step-btn" data-mode="tzolkin" type="button">5. 13×20</button>
+          <button class="mode-step-btn" data-mode="seals" type="button">4. Печати</button>
+          <button class="mode-step-btn active" data-mode="tzolkin" type="button">5. 13×20</button>
         </div>
 
         <div id="color-legend">
@@ -1249,7 +1246,7 @@
           <div id="legend-rows"></div>
         </div>
 
-        <div id="tzolkin-info">
+        <div id="tzolkin-info" class="visible">
           <div class="legend-title">Счёт Цолькин (13 × 20 = 260)</div>
           <div style="color:#dbeafe; line-height:1.4;">
             Тон <b>1–13</b> повторяется <b>20 раз</b>: точка (<b>•</b>) = <b>1</b>, полоска (<b>—</b>) = <b>5</b>.
@@ -1260,27 +1257,27 @@
       <div class="control-group">
         <div class="control-header">
           <span>Размер кубиков (масштаб Сфирали)</span>
-          <span class="val" id="val-scale">1.00×</span>
+          <span class="val" id="val-scale">1.25×</span>
         </div>
-        <input type="range" id="param-scale" min="0.50" max="3.00" step="0.05" value="1.00" />
+        <input type="range" id="param-scale" min="0.50" max="3.00" step="0.05" value="1.25" />
       </div>
 
       <div class="control-group">
         <div class="control-header">
           <span>Зазор между кубиками (без наезда)</span>
-          <span class="val" id="val-gap">12%</span>
+          <span class="val" id="val-gap">0%</span>
         </div>
-        <input type="range" id="param-gap" min="0" max="60" step="1" value="12" />
+        <input type="range" id="param-gap" min="0" max="60" step="1" value="0" />
       </div>
 
       <div class="control-group">
         <div class="control-header">
           <span>Высота грани (1.00 = точный куб 1:1:1)</span>
-          <span class="val" id="val-aspect">1.00</span>
+          <span class="val" id="val-aspect">2.00</span>
         </div>
-        <input type="range" id="param-aspect" min="0.60" max="2.00" step="0.05" value="1.00" />
+        <input type="range" id="param-aspect" min="0.60" max="2.00" step="0.05" value="2.00" />
         <div class="mini-btn-row">
-          <button class="mini-btn active" id="btn-aspect-cube" type="button">Куб 1:1:1</button>
+          <button class="mini-btn" id="btn-aspect-cube" type="button">Куб 1:1:1</button>
           <button class="mini-btn" id="btn-aspect-photo" type="button">По пропорции фото</button>
         </div>
       </div>
@@ -1288,9 +1285,9 @@
       <div class="control-group">
         <div class="control-header">
           <span>Шаг подъёма Сфирали (h)</span>
-          <span class="val" id="val-h">0.24</span>
+          <span class="val" id="val-h">0.03</span>
         </div>
-        <input type="range" id="param-h" min="0" max="0.60" step="0.01" value="0.24" />
+        <input type="range" id="param-h" min="0" max="0.60" step="0.01" value="0.03" />
       </div>
 
       <div class="control-group">
@@ -1496,16 +1493,28 @@
       });
     }
 
-    // Изначально ставим векторную эмблему, если рядом есть изображение.jpg — заменяем на неё
+    // Золотая эмблема TZOLAHAO
     renderLogoSlots(null);
     loadFirstAvailableImage(
-      ["изображение.jpg", "изображение.png", "logo.jpg", "logo.png", "лого.jpg", "лого.png"],
+      [
+        "photo_2026-11-29_13-35-36.jpg",
+        "изображение.jpg",
+        "изображение.png",
+        "logo.jpg",
+        "logo.png"
+      ],
       (url) => renderLogoSlots(url)
     );
 
-    // Загрузка карточки школы (изображение (1).png)
+    // Карточка школы Tzolahao
     loadFirstAvailableImage(
-      ["изображение (1).png", "изображение (1).jpg", "school.png", "school.jpg", "школа.png"],
+      [
+        "photo_2026-11-29_13-35-46.jpg",
+        "изображение (1).png",
+        "изображение (1).jpg",
+        "school.png",
+        "school.jpg"
+      ],
       (url) => {
         const slideImg = document.getElementById("school-slide-img");
         slideImg.src = url;
@@ -1514,28 +1523,25 @@
     );
 
     // =========================================================================
-    // 0.1. НАСТРОЙКА QR-КОДОВ И ОБЛОЖКИ ИЗ ИЗОБРАЖЕНИЯ (2).JPG
+    // 0.1. НАСТРОЙКА QR-КОДОВ И ОБЛОЖКИ С ЮЛИЕЙ
     // =========================================================================
     const QR_CROPS = {
       channel: {
         title: "QR: Канал @TZOLAHAO13260",
         sub: "Официальный Telegram-канал Школы Объёмного времени",
         hint: "QR: канал <b>@TZOLAHAO13260</b> (нажмите на QR для увеличения)",
-        // Координаты левого QR-блока на баннере 16:9
         x: 0.047, y: 0.452, w: 0.140
       },
       materials: {
         title: "QR: Папка с материалами",
         sub: "Как пользоваться синхронографом • Материалы школы",
         hint: "QR: <b>папка с материалами</b> и инструкция к синхронографу",
-        // Координаты центрального QR-блока на баннере 16:9
         x: 0.240, y: 0.452, w: 0.143
       },
       support: {
         title: "QR: Поддержать проект",
         sub: "Благодарность и поддержка развития Науки объёмного времени",
         hint: "QR: <b>поддержать проект</b> (нажмите на QR для увеличения)",
-        // Координаты правого QR-блока на баннере 16:9
         x: 0.430, y: 0.452, w: 0.143
       }
     };
@@ -1633,18 +1639,23 @@
       });
     }
 
-    // Проверяем отдельный файл QR / штрихкода, если пользователь положил его рядом
     loadFirstAvailableImage(
-      ["qr.png", "qr.jpg", "barcode.png", "barcode.jpg", "штрихкод.png", "штрихкод.jpg"],
+      ["qr.png", "qr.jpg", "barcode.png", "barcode.jpg"],
       (url) => {
         standaloneQrUrl = url;
         updateQrWidgets(activeQrKey);
       }
     );
 
-    // Загружаем главную обложку с Юлией (изображение (2).jpg)
+    // Главная обложка с Юлией и тремя QR-кодами
     loadFirstAvailableImage(
-      ["изображение (2).jpg", "изображение (2).png", "cover.jpg", "cover.png", "yulia.jpg", "обложка.jpg"],
+      [
+        "photo_2026-11-29_13-35-58.jpg",
+        "изображение (2).jpg",
+        "изображение (2).png",
+        "cover.jpg",
+        "cover.png"
+      ],
       (url, imgObj) => {
         coverBannerUrl = url;
         if (imgObj.naturalWidth > 0 && imgObj.naturalHeight > 0) {
@@ -1668,7 +1679,6 @@
       btn.addEventListener("click", () => updateQrWidgets(btn.dataset.qrZoom));
     });
 
-    // Открытие / закрытие обложки
     document.getElementById("btn-enter-scene").addEventListener("click", () => {
       coverOverlay.classList.add("hidden");
     });
@@ -1679,7 +1689,6 @@
       if (e.target === coverOverlay) coverOverlay.classList.add("hidden");
     });
 
-    // Увеличение QR-кода по клику
     const qrZoomModal = document.getElementById("qr-zoom-modal");
     document.getElementById("qr-zoom-trigger").addEventListener("click", () => {
       updateQrWidgets(activeQrKey);
@@ -1692,7 +1701,6 @@
       if (e.target === qrZoomModal) qrZoomModal.classList.remove("open");
     });
 
-    // Сворачивание карточки QR и контактов в правом нижнем углу
     const btnToggleQrCard = document.getElementById("btn-toggle-qr-card");
     function updateInspectorPosition() {
       if (isMobileScreen()) return;
@@ -1705,7 +1713,6 @@
       updateInspectorPosition();
     });
 
-    // Копирование телефона в блоке контактов
     document.getElementById("btn-qr-copy-phone").addEventListener("click", async (e) => {
       const btn = e.currentTarget;
       try {
@@ -1916,13 +1923,14 @@
       return { tone, cycle, signIndex: signIndex + 1, signName, bars, dots };
     }
 
+    // Стартовые параметры сжатой ленты Сфирали (пользователь может менять любые настройки)
     const state = {
-      mode: "seals",
-      sfiralScale: 1.00,
-      gapPercent: 12,
-      aspectRatio: 1.00,
+      mode: "tzolkin",
+      sfiralScale: 1.25,
+      gapPercent: 0,
+      aspectRatio: 2.00,
       photoAspect: 1.00,
-      h: 0.24,
+      h: 0.03,
       uvRotDeg: 0,
       rollDeg: 0,
       antiCollide: true,
